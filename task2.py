@@ -1,8 +1,9 @@
+# Level 2: Simple Data Processing. Description: Ensure data consistency, compute journey durations, and categorize trains for further analysis.
 import pandas as pd
 
 df = pd.read_csv("Dataset1.csv")
 
-# Standardize schedule fields  
+# task 2.1 Standardize schedule fields (arrival & departure times) 
 print("=" * 45)
 print("TASK 2.1 - Standardize Time Fields")
 print("=" * 45)
@@ -16,7 +17,7 @@ print("\nAFTER:")
 print(df[['Train_No', 'Station_Name', 'Arrival_time', 'Departure_Time']].head(5))
 print("\nNew Data Type:", df['Arrival_time'].dtype)
 
-# Compute total journey duration for each train
+# task 2.2 Compute total journey duration for each train
 print("\n" + "=" * 45)
 print("TASK 2.2 - Journey Duration Per Train")
 print("=" * 45)
@@ -32,7 +33,7 @@ journey['Duration_Minutes'] = journey['Duration_Minutes'].round(2)
 
 print(journey[['Train_No', 'Duration_Minutes']].to_string(index=False))
 
-#  Classify routes as short, medium, or long
+# task 2.3 Classify routes as short, medium, or long
 print("\n" + "=" * 45)
 print("TASK 2.3 - Route Classification")
 print("=" * 45)
@@ -54,7 +55,7 @@ print(route_distance.to_string(index=False))
 print("\nSummary:")
 print(route_distance['Route_Type'].value_counts())
 
-# Generate station-wise train frequency counts
+# task 2.4 Generate station-wise train frequency counts
 print("\n" + "=" * 45)
 print("TASK 2.4 - Station-wise Train Frequency")
 print("=" * 45)

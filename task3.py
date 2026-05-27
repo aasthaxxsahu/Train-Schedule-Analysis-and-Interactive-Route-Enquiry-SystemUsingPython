@@ -1,3 +1,4 @@
+# Level 3: Data Quality Checks. Description: Clean and validate the dataset to ensure accurate and reliable analysis.
 import pandas as pd
 
 df = pd.read_csv("Dataset1.csv")
@@ -5,7 +6,7 @@ df = pd.read_csv("Dataset1.csv")
 df['Arrival_time'] = pd.to_datetime(df['Arrival_time'], format='%H:%M:%S', errors='coerce')
 df['Departure_Time'] = pd.to_datetime(df['Departure_Time'], format='%H:%M:%S', errors='coerce')
 
-# ── TASK 3.1 ──────────────────────────────────────
+# task 3.1 Handle missing schedule values 
 print("=" * 45)
 print("TASK 3.1 - Handle Missing Schedule Values")
 print("=" * 45)
@@ -25,7 +26,7 @@ df['Departure_Time'] = df['Departure_Time'].fillna(pd.Timestamp('00:00:00'))
 print("\nAfter handling - Missing values:")
 print(df.isnull().sum())
 
-# ── TASK 3.2 ──────────────────────────────────────
+# task 3.2 Remove duplicate train records.
 print("\n" + "=" * 45)
 print("TASK 3.2 - Remove Duplicate Records")
 print("=" * 45)
@@ -44,7 +45,7 @@ df = df.drop_duplicates()
 print("Total records AFTER:", len(df))
 print("Rows removed:", total_before - len(df))
 
-# ── TASK 3.3 ──────────────────────────────────────
+# task 3.3 Verify correct station order in each route
 print("\n" + "=" * 45)
 print("TASK 3.3 - Verify Station Order")
 print("=" * 45)
@@ -73,7 +74,7 @@ if len(distance_issues) == 0:
 else:
     print(f"Trains with distance issues: {distance_issues}")
 
-# ── TASK 3.4 ──────────────────────────────────────
+# task 3.4 Save the verified dataset
 print("\n" + "=" * 45)
 print("TASK 3.4 - Save Verified Dataset")
 print("=" * 45)
