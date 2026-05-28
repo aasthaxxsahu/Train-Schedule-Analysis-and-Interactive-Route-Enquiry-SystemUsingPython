@@ -1,3 +1,4 @@
+# Level 4: Basic Analysis and Visualization. Description: Analyze journey durations and station traffic and create simple visual representations.
 #TASK 4.1 — Compare Average Journey Durations Across Route Types
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -89,7 +90,7 @@ print("Chart 3 saved as: chart3_route_distribution.png")
 
 
 #task4.4 summarize
-# ── TASK 4.4 ──────────────────────────────────────
+
 print("\n" + "=" * 45)
 print("TASK 4.4 - Key Observations")
 print("=" * 45)
